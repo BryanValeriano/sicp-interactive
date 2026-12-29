@@ -2,7 +2,7 @@
 <html lang="en" data-palette="nightfall" data-font="comic-shanns" data-symbols="wizard" data-stars="on" data-slidetext="right">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h7E1XffmNt+pIO4BRb5QZdrIieGWreX+3AlM/VxC/Uw=' 'sha256-O8IjowE/7D4uQLIYVOYKxIln+1WAhLH84QO1GnSq74Y=' 'sha256-RRH7W53PH8MewDXSl5G4rr1Hhops3CSqN37hS425P7g=' 'sha256-Jbr2X+71kzENdalSoSaHtv5QHhE+N8Xjj3L+ekgjcOI='; worker-src data: blob:; connect-src https://api.github.com; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://groups.csail.mit.edu https://commons.wikimedia.org https://upload.wikimedia.org; media-src blob: https://archive.org https://*.archive.org; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h7E1XffmNt+pIO4BRb5QZdrIieGWreX+3AlM/VxC/Uw=' 'sha256-77eVdfU7D+amPZPaBEV6ioiexfYj+OAg3mYCyohShpE=' 'sha256-RRH7W53PH8MewDXSl5G4rr1Hhops3CSqN37hS425P7g=' 'sha256-Jbr2X+71kzENdalSoSaHtv5QHhE+N8Xjj3L+ekgjcOI='; worker-src data: blob:; connect-src https://api.github.com; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://groups.csail.mit.edu https://commons.wikimedia.org https://upload.wikimedia.org; media-src blob: https://archive.org https://*.archive.org; object-src 'none'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10111d">
   <title>SICP Interactive</title>
@@ -11127,6 +11127,7 @@ function quick(intp,func,given,s,meter,counter){
       if(kind===3&&nd.tail&&!nd.push&&nd.prim===null&&counter===null){first.leaf=true;return quickLeaf(intp,func,f,n,meter)}
       first.open++;return BAIL
     }
+    else if(kind===0&&nd.next[0]!=='return')return BAIL // before a write runs, because the usual way starts again
     else if(nd.calls>=depth)depth=1+nd.calls
     const v=nd.ev(stack,f,func)
     if(v===BAIL)return BAIL
@@ -11134,7 +11135,7 @@ function quick(intp,func,given,s,meter,counter){
     if(f+nd.peak>peak)peak=f+nd.peak
     if(varies){steps+=PATH.steps;if(f+PATH.peak>peak)peak=f+PATH.peak;if(PATH.calls>=depth)depth=1+PATH.calls}
     if(kind===2){x=v!==false?nd.next:nd.other;continue}
-    if(kind===0){if(nd.next[0]!=='return')return BAIL;steps++}
+    if(kind===0)steps++
     if(meter)meter.add(steps,peak);else if(counter)counter.joined(steps,peak)
     if(intp.call_stack.n>40-depth)intp.call_stack.n=40-depth
     intp.last_refer='(anon)'
